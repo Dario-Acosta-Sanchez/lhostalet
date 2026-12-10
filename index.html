@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#262019">
+  <title>Restaurante L’Hostalet · Cocentaina</title>
+  <meta name="description" content="Restaurante L’Hostalet en Cocentaina. Menú del día, brasa y bocadillos. Consulta el teléfono y cómo llegar.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="#inicio" aria-label="L’Hostalet, inicio">L’Hostalet</a>
+      <nav aria-label="Navegación principal">
+        <a href="#carta">Carta</a>
+        <a href="#visita">Visítanos</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="hero" id="inicio" aria-labelledby="nombre">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow hero-location">Restaurante en Cocentaina</p>
+          <h1 id="nombre">L’Hostalet</h1>
+          <p class="hero-hook">Una pausa que sabe a brasa.</p>
+          <p class="hero-description">Menú del día, brasa y bocadillos.</p>
+          <div class="actions">
+            <a class="button button-primary" href="tel:+34965590022">Llamar</a>
+            <a class="button button-light" href="https://www.google.com/maps/dir/?api=1&amp;destination=38.7472373%2C-0.4398112">Cómo llegar</a>
+          </div>
+        </div>
+
+        <div class="hero-art" aria-hidden="true">
+          <svg viewBox="0 0 360 288" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="rayado" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                <path d="M1 0v12" stroke="#f8d3a6" stroke-opacity=".28" stroke-width="2"/>
+              </pattern>
+            </defs>
+            <circle cx="180" cy="144" r="127" fill="#36281e" stroke="#af7754" stroke-width="1.5"/>
+            <circle cx="180" cy="144" r="114" stroke="#af7754" stroke-width="1.5" stroke-dasharray="2 7"/>
+            <path d="M128 153c-13-24 0-43 19-60-3 15 1 24 11 28 2-29 17-44 34-65-3 24 10 39 20 55 5-6 7-14 6-22 22 17 31 40 14 64" fill="#ff9867"/>
+            <path d="M167 153c-6-14 6-28 15-39 1 11 9 16 15 23 5 6 6 11 4 16" fill="#ffe0a6"/>
+            <path d="M104 162h152c-6 32-35 56-76 56s-70-24-76-56Z" fill="#6a3b2b" stroke="#f8d3a6" stroke-width="3" stroke-linejoin="round"/>
+            <path d="M104 162h152c-6 32-35 56-76 56s-70-24-76-56Z" fill="url(#rayado)"/>
+            <path d="m156 216-16 24m64-24 16 24M94 162h172" stroke="#f8d3a6" stroke-width="3" stroke-linecap="round"/>
+            <path d="M100 121v16m-8-8h16m150-19v14m-7-7h14m-30-56v12m-6-6h12" stroke="#ff9867" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="carta" aria-labelledby="titulo-carta">
+      <p class="eyebrow">Carta de ejemplo</p>
+      <h2 id="titulo-carta" lang="ca-valencia">Bon profit!</h2>
+      <p class="section-intro">Platos y precios orientativos para esta demo.</p>
+
+      <div class="menu-grid">
+        <article class="menu-card daily">
+          <p class="eyebrow">Ejemplo de menú del día</p>
+          <div class="menu-line daily-title">
+            <h3>De primero a postre</h3>
+            <span class="price">14,50&nbsp;€</span>
+          </div>
+          <p>Olleta de blat o ensalada de la casa. Pollo a la brasa o merluza a la plancha. Flan o fruta de temporada.</p>
+          <p class="daily-includes">Incluye pan y una bebida.</p>
+          <a class="button button-dark" href="tel:+34965590022">Pregunta por el menú de hoy</a>
+        </article>
+
+        <article class="menu-card">
+          <h3>A la brasa</h3>
+          <ul class="menu-list">
+            <li class="menu-line"><span>Pollo a la brasa con patatas</span><span class="price">9,50&nbsp;€</span></li>
+            <li class="menu-line"><span>Longaniza y morcilla con patatas</span><span class="price">10,50&nbsp;€</span></li>
+            <li class="menu-line"><span>Chuletas de cordero con patatas</span><span class="price">15,50&nbsp;€</span></li>
+          </ul>
+        </article>
+
+        <article class="menu-card">
+          <h3>Bocadillos</h3>
+          <ul class="menu-list">
+            <li class="menu-line"><span>Tortilla de patatas</span><span class="price">4,80&nbsp;€</span></li>
+            <li class="menu-line"><span>Lomo, queso y pimiento</span><span class="price">5,60&nbsp;€</span></li>
+            <li class="menu-line"><span>Longaniza a la brasa con alioli</span><span class="price">5,90&nbsp;€</span></li>
+          </ul>
+        </article>
+      </div>
+    </section>
+
+    <section class="visit section" id="visita" aria-labelledby="titulo-visita">
+      <div class="wrap">
+        <h2 id="titulo-visita">Visítanos</h2>
+
+        <div class="visit-grid">
+          <div class="visit-info">
+            <h3>En Cocentaina</h3>
+            <address>
+              Avinguda de Xàtiva 5<br>
+              03820 Cocentaina (Alicante)
+            </address>
+            <a class="phone" href="tel:+34965590022">965 59 00 22</a>
+
+            <div class="hours">
+              <h3>Horario de ejemplo</h3>
+              <dl>
+                <div><dt>Lunes</dt><dd>Cerrado</dd></div>
+                <div><dt>Martes a sábado</dt><dd>09:00–16:30</dd></div>
+                <div><dt>Domingo</dt><dd>09:00–16:00</dd></div>
+              </dl>
+              <p>Confirma el horario por teléfono antes de venir.</p>
+            </div>
+          </div>
+
+          <div class="map-card">
+            <iframe title="Ubicación del Restaurante L’Hostalet en Google Maps" src="https://www.google.com/maps?q=38.7472373,-0.4398112&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+            <a class="button button-dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=38.7472373%2C-0.4398112">Cómo llegar</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <p class="wrap">Demo preparada por PuntoZero · <a href="https://puntozerosl.es">puntozerosl.es</a></p>
+  </footer>
+</body>
+</html>
