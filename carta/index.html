@@ -138,7 +138,26 @@
             font-size: 0.85rem;
             font-style: italic;
         }
-    </style>
+    
+        /* Fondo oscuro con el color de la cabecera (carbón + brasa) */
+        body {
+            background:
+                radial-gradient(900px 520px at 50% 115%, rgba(224,123,57,0.22), transparent 65%),
+                radial-gradient(1200px 600px at 50% -120px, rgba(90,42,20,0.55), transparent 60%),
+                var(--lc-dark);
+            background-attachment: fixed;
+        }
+        header.lc-header {
+            background: var(--lc-dark);
+            border-bottom: 1px solid rgba(184,137,47,0.35);
+        }
+        main > section > .ornament,
+        main > section > header .ornament,
+        #section-title { color: var(--lc-accent-soft); opacity: 1; }
+        main > section > p,
+        main > section > header p,
+        main > section > p a { color: #d8cbb4 !important; }
+</style>
 </head>
 
 <body class="text-lc-dark">
