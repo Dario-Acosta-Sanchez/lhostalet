@@ -53,6 +53,7 @@
         <a href="carta/">Carta</a>
         <a href="#menus">Menús</a>
         <a href="#brasa">La brasa</a>
+        <a href="#reservar">Reservar</a>
         <a href="#horario">Horario</a>
         <a href="#llegar">Cómo llegar</a>
       </nav>
@@ -78,10 +79,11 @@
         <p class="hero__lema">Brasa, tradición y sabor de Cocentaina</p>
         <p class="hero__texto">Bocadillos XXL, menú del día y carnes a la brasa de leña, en la Avinguda de Xàtiva.</p>
         <div class="hero__acciones">
-          <a class="boton boton--brasa boton--grande" href="tel:+34965590022">
-            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.58 3.6a1 1 0 01-.25 1z"/></svg>
-            Llamar y reservar · 965 59 00 22
+          <a class="boton boton--brasa boton--grande" href="#reservar">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2h-2V2h-2v2H9V2H7zm-2 8h14v10H5V10zm2 2v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2z"/></svg>
+            Reservar mesa online
           </a>
+          <a class="boton boton--claro" href="tel:+34965590022"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.58 3.6a1 1 0 01-.25 1z"/></svg> Llamar · 965 59 00 22</a>
           <a class="boton boton--claro" href="carta/">Ver la carta</a>
         </div>
         <ul class="hero__chapas">
@@ -244,6 +246,21 @@
       </div>
     </section>
 
+    <!-- RESERVAS (CoverManager, el mismo motor que usa su ficha de Google) -->
+    <section class="seccion reservar" id="reservar" aria-labelledby="reservar-titulo">
+      <div class="envoltura">
+        <div class="centro aparece">
+          <p class="antetitulo">Sin esperas</p>
+          <h2 id="reservar-titulo" class="titulo">Reserva tu <span class="caligrafia">mesa</span></h2>
+          <p class="reservar__texto">Elige día, hora y número de personas. Te confirmamos al momento.</p>
+        </div>
+        <div class="reservar__marco aparece">
+          <iframe title="Reservar mesa en L’Hostalet" src="https://www.covermanager.com/reservation/module_restaurant/restaurante-lhostalet-alicante/spanish" loading="lazy"></iframe>
+        </div>
+        <p class="reservar__alt">¿Prefieres hablar con nosotros? <a href="tel:+34965590022">Llama al 965 59 00 22</a> · <a href="https://www.covermanager.com/reservation/module_restaurant/restaurante-lhostalet-alicante/spanish" target="_blank" rel="noopener">Abrir las reservas en otra pestaña</a></p>
+      </div>
+    </section>
+
     <!-- HORARIO Y UBICACIÓN -->
     <section class="seccion seccion--clara" id="horario" aria-labelledby="horario-titulo">
       <div class="envoltura dos-col dos-col--arriba">
@@ -284,11 +301,17 @@
       <div class="envoltura cierre__in aparece">
         <img class="cierre__icono" src="marca/favicon.svg" width="72" height="72" alt="">
         <h2 id="cierre-titulo" class="titulo titulo--claro">¿Te guardamos <span class="caligrafia">mesa?</span></h2>
-        <p>Las reservas son por teléfono. Llámanos y te la dejamos preparada.</p>
-        <a class="boton boton--brasa boton--enorme" href="tel:+34965590022">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.58 3.6a1 1 0 01-.25 1z"/></svg>
-          965 59 00 22
-        </a>
+        <p>Resérvala online en un minuto o llámanos y te la dejamos preparada.</p>
+        <div class="cierre__acciones">
+          <a class="boton boton--brasa boton--enorme" href="#reservar">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M7 2v2H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V6a2 2 0 00-2-2h-2V2h-2v2H9V2H7zm-2 8h14v10H5V10zm2 2v2h2v-2H7zm4 0v2h2v-2h-2zm4 0v2h2v-2h-2z"/></svg>
+            Reservar mesa
+          </a>
+          <a class="boton boton--claro boton--grande" href="tel:+34965590022">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.58 3.6a1 1 0 01-.25 1z"/></svg>
+            965 59 00 22
+          </a>
+        </div>
       </div>
     </section>
   </main>

@@ -272,3 +272,13 @@ button { font: inherit; }
 @media (max-width: 420px) {
   .hero__acciones .boton--grande { font-size: .98rem; letter-spacing: .05em; padding-inline: .9em; white-space: nowrap; }
 }
+
+/* Reservas online (módulo CoverManager) */
+.reservar { background: radial-gradient(900px 500px at 50% 0%, rgba(224,123,57,.16), transparent 65%), var(--carbon-2); }
+.reservar__texto { max-width: 34rem; margin: 14px auto 0; color: rgba(245,238,223,.85); }
+.reservar__marco { max-width: 960px; margin: 36px auto 0; background: #fff; border-radius: 14px; padding: 14px; border: 1px solid rgba(184,137,47,.55); box-shadow: 0 30px 60px -30px rgba(0,0,0,.8); }
+.reservar__marco iframe { display: block; width: 100%; height: 820px; border: 0; }
+@media (min-width: 760px) { .reservar__marco iframe { height: 480px; } }
+.reservar__alt { margin: 22px auto 0; text-align: center; font-size: .95rem; color: rgba(245,238,223,.8); }
+.reservar__alt a { color: var(--brasa); text-decoration: underline; text-underline-offset: 3px; }
+.cierre__acciones { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
