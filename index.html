@@ -1,136 +1,322 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="robots" content="noindex">
-  <meta name="theme-color" content="#262019">
-  <title>Restaurante L’Hostalet · Cocentaina</title>
-  <meta name="description" content="Restaurante L’Hostalet en Cocentaina. Menú del día, brasa y bocadillos. Consulta el teléfono y cómo llegar.">
+  <meta name="theme-color" content="#1F1D1B">
+  <title>L’Hostalet · Restaurante Brasería en Cocentaina · Reservas 965 59 00 22</title>
+  <meta name="description" content="L’Hostalet, restaurante brasería en Cocentaina: bocadillos XXL, menú del día a 15 € y carnes a la brasa de leña. Reserva tu mesa llamando al 965 59 00 22.">
+  <meta property="og:type" content="restaurant">
+  <meta property="og:title" content="L’Hostalet · Restaurante Brasería en Cocentaina">
+  <meta property="og:description" content="Bocadillos XXL, menú del día y carnes a la brasa. Reservas: 965 59 00 22.">
+  <meta property="og:image" content="img/fachada.webp">
+  <link rel="icon" type="image/svg+xml" href="marca/favicon.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=DM+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Cormorant+SC:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="preload" as="image" href="img/hero-brasa.webp" media="(max-width: 799px)">
+  <link rel="preload" as="image" href="img/hero-brasa-ancho.webp" media="(min-width: 800px)">
   <link rel="stylesheet" href="styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Restaurant",
+    "name": "L'Hostalet · Restaurante Brasería",
+    "image": "img/fachada.webp",
+    "telephone": "+34965590022",
+    "servesCuisine": ["Brasa", "Mediterránea", "Bocadillos", "Canaria"],
+    "priceRange": "10-20 €",
+    "menu": "carta/",
+    "acceptsReservations": "True",
+    "address": {"@type": "PostalAddress", "streetAddress": "Avinguda de Xàtiva, 5", "postalCode": "03820", "addressLocality": "Cocentaina", "addressRegion": "Alicante", "addressCountry": "ES"},
+    "geo": {"@type": "GeoCoordinates", "latitude": 38.7472373, "longitude": -0.4398112},
+    "openingHoursSpecification": [
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Tuesday","Wednesday","Thursday","Sunday"], "opens": "08:00", "closes": "17:00"},
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "08:00", "closes": "17:00"},
+      {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Friday","Saturday"], "opens": "20:00", "closes": "23:30"}
+    ],
+    "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.3", "reviewCount": "512"},
+    "sameAs": ["https://www.instagram.com/restaurante_hostalet/"]
+  }
+  </script>
 </head>
 <body>
-  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+  <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <header class="site-header">
-    <div class="wrap header-inner">
-      <a class="wordmark" href="#inicio" aria-label="L’Hostalet, inicio">L’Hostalet</a>
-      <nav aria-label="Navegación principal">
-        <a href="#carta">Carta</a>
-        <a href="#visita">Visítanos</a>
+  <header class="cabecera" id="cabecera">
+    <div class="envoltura cabecera__in">
+      <a class="cabecera__logo" href="#inicio" aria-label="L’Hostalet, inicio">
+        <img src="marca/logo-horizontal-negativo.svg" alt="L’Hostalet, restaurante brasería" width="164" height="40">
+      </a>
+      <nav class="cabecera__nav" aria-label="Secciones">
+        <a href="carta/">Carta</a>
+        <a href="#menus">Menús</a>
+        <a href="#brasa">La brasa</a>
+        <a href="#horario">Horario</a>
+        <a href="#llegar">Cómo llegar</a>
       </nav>
+      <a class="boton boton--brasa boton--chico" href="tel:+34965590022" aria-label="Llamar al 965 59 00 22">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.58 3.6a1 1 0 01-.25 1z"/></svg>
+        <span>Llamar</span>
+      </a>
     </div>
   </header>
 
   <main id="contenido">
-    <section class="hero" id="inicio" aria-labelledby="nombre">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <p class="eyebrow hero-location">Restaurante en Cocentaina</p>
-          <h1 id="nombre">L’Hostalet</h1>
-          <p class="hero-hook">Una pausa que sabe a brasa.</p>
-          <p class="hero-description">Menú del día, brasa y bocadillos.</p>
-          <div class="actions">
-            <a class="button button-primary" href="tel:+34965590022">Llamar</a>
-            <a class="button button-light" href="https://www.google.com/maps/dir/?api=1&amp;destination=38.7472373%2C-0.4398112">Cómo llegar</a>
-          </div>
+    <!-- HERO -->
+    <section class="hero" id="inicio" aria-labelledby="hero-titulo">
+      <picture class="hero__foto">
+        <source media="(min-width: 800px)" srcset="img/hero-brasa-ancho.webp" width="2000" height="1200">
+        <img src="img/hero-brasa.webp" width="1400" height="1750" alt="Chuleta y champiñones sobre la parrilla de leña de L’Hostalet, con el fuego encendido detrás" fetchpriority="high" decoding="async">
+      </picture>
+      <div class="hero__velo" aria-hidden="true"></div>
+      <div class="envoltura hero__in">
+        <h1 id="hero-titulo" class="hero__logo">
+          <img src="marca/logo-negativo.svg" alt="L’Hostalet · Restaurante Brasería" width="680" height="470">
+        </h1>
+        <p class="hero__lema">Brasa, tradición y sabor de Cocentaina</p>
+        <p class="hero__texto">Bocadillos XXL, menú del día y carnes a la brasa de leña, en la Avinguda de Xàtiva.</p>
+        <div class="hero__acciones">
+          <a class="boton boton--brasa boton--grande" href="tel:+34965590022">
+            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.58 3.6a1 1 0 01-.25 1z"/></svg>
+            Llamar y reservar · 965 59 00 22
+          </a>
+          <a class="boton boton--claro" href="carta/">Ver la carta</a>
         </div>
+        <ul class="hero__chapas">
+          <li><span class="estrella" aria-hidden="true">★</span> 4,3 en Google · 512 reseñas</li>
+          <li class="estado" data-estado>Consultando horario…</li>
+        </ul>
+      </div>
+    </section>
 
-        <div class="hero-art" aria-hidden="true">
-          <svg viewBox="0 0 360 288" fill="none" xmlns="http://www.w3.org/2000/svg">
-            <defs>
-              <pattern id="rayado" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
-                <path d="M1 0v12" stroke="#f8d3a6" stroke-opacity=".28" stroke-width="2"/>
-              </pattern>
-            </defs>
-            <circle cx="180" cy="144" r="127" fill="#36281e" stroke="#af7754" stroke-width="1.5"/>
-            <circle cx="180" cy="144" r="114" stroke="#af7754" stroke-width="1.5" stroke-dasharray="2 7"/>
-            <path d="M128 153c-13-24 0-43 19-60-3 15 1 24 11 28 2-29 17-44 34-65-3 24 10 39 20 55 5-6 7-14 6-22 22 17 31 40 14 64" fill="#ff9867"/>
-            <path d="M167 153c-6-14 6-28 15-39 1 11 9 16 15 23 5 6 6 11 4 16" fill="#ffe0a6"/>
-            <path d="M104 162h152c-6 32-35 56-76 56s-70-24-76-56Z" fill="#6a3b2b" stroke="#f8d3a6" stroke-width="3" stroke-linejoin="round"/>
-            <path d="M104 162h152c-6 32-35 56-76 56s-70-24-76-56Z" fill="url(#rayado)"/>
-            <path d="m156 216-16 24m64-24 16 24M94 162h172" stroke="#f8d3a6" stroke-width="3" stroke-linecap="round"/>
-            <path d="M100 121v16m-8-8h16m150-19v14m-7-7h14m-30-56v12m-6-6h12" stroke="#ff9867" stroke-width="2" stroke-linecap="round"/>
-          </svg>
+    <!-- FRANJA -->
+    <section class="franja" aria-label="Lo esencial">
+      <div class="envoltura franja__in">
+        <div class="dato"><span class="dato__num">15&nbsp;€</span><span class="dato__txt">Menú del día<br>con bebida y café</span></div>
+        <div class="dato"><span class="dato__num">8,50&nbsp;€</span><span class="dato__txt">Menú de bocadillo<br>XXL desde 12,50 €</span></div>
+        <div class="dato"><span class="dato__num">Leña</span><span class="dato__txt">Carnes, pescado<br>y verduras a la brasa</span></div>
+        <div class="dato"><span class="dato__num">Nº 5</span><span class="dato__txt">Avinguda de Xàtiva<br>Cocentaina</span></div>
+      </div>
+    </section>
+
+    <!-- MENÚ DEL DÍA -->
+    <section class="seccion seccion--clara" id="menu-dia" aria-labelledby="menu-dia-titulo">
+      <div class="envoltura dos-col">
+        <figure class="foto-marco aparece">
+          <img src="img/comedor.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Comedor de L’Hostalet con las mesas puestas, zócalo de azulejo y vigas">
+          <figcaption>Nuestro comedor</figcaption>
+        </figure>
+        <div class="aparece">
+          <p class="antetitulo">Para comer</p>
+          <h2 id="menu-dia-titulo" class="titulo">Menú del día <span class="caligrafia">a 15 €</span></h2>
+          <p class="entrada">Dos entrantes para compartir, plato principal, postre, café y una bebida por persona. Platos de la brasa y de la plancha y postres de la casa, algunos con acento canario.</p>
+          <dl class="menu-dia">
+            <div><dt>Para compartir</dt><dd>Tomate con capellán, pulpitos en su salsa, berenjena a la llama, salmorejo…</dd></div>
+            <div><dt>Principal</dt><dd>Secreto o panceta con costillas a la brasa, sardinas a la brasa, arroz de bacalao…</dd></div>
+            <div><dt>Postre</dt><dd>Tarta de queso, flan de café, manzana al horno, mousse de gofio…</dd></div>
+          </dl>
+          <p class="aviso">Los platos cambian cada día. Llámanos y te contamos los de hoy.</p>
+          <a class="boton boton--oscuro" href="tel:+34965590022">Reservar mesa · 965 59 00 22</a>
         </div>
       </div>
     </section>
 
-    <section class="section wrap" id="carta" aria-labelledby="titulo-carta">
-      <p class="eyebrow">Carta de ejemplo</p>
-      <h2 id="titulo-carta" lang="ca-valencia">Bon profit!</h2>
-      <p class="section-intro">Platos y precios orientativos para esta demo.</p>
-
-      <div class="menu-grid">
-        <article class="menu-card daily">
-          <p class="eyebrow">Ejemplo de menú del día</p>
-          <div class="menu-line daily-title">
-            <h3>De primero a postre</h3>
-            <span class="price">14,50&nbsp;€</span>
-          </div>
-          <p>Olleta de blat o ensalada de la casa. Pollo a la brasa o merluza a la plancha. Flan o fruta de temporada.</p>
-          <p class="daily-includes">Incluye pan y una bebida.</p>
-          <a class="button button-dark" href="tel:+34965590022">Pregunta por el menú de hoy</a>
-        </article>
-
-        <article class="menu-card">
-          <h3>A la brasa</h3>
-          <ul class="menu-list">
-            <li class="menu-line"><span>Pollo a la brasa con patatas</span><span class="price">9,50&nbsp;€</span></li>
-            <li class="menu-line"><span>Longaniza y morcilla con patatas</span><span class="price">10,50&nbsp;€</span></li>
-            <li class="menu-line"><span>Chuletas de cordero con patatas</span><span class="price">15,50&nbsp;€</span></li>
-          </ul>
-        </article>
-
-        <article class="menu-card">
-          <h3>Bocadillos</h3>
-          <ul class="menu-list">
-            <li class="menu-line"><span>Tortilla de patatas</span><span class="price">4,80&nbsp;€</span></li>
-            <li class="menu-line"><span>Lomo, queso y pimiento</span><span class="price">5,60&nbsp;€</span></li>
-            <li class="menu-line"><span>Longaniza a la brasa con alioli</span><span class="price">5,90&nbsp;€</span></li>
-          </ul>
-        </article>
-      </div>
-    </section>
-
-    <section class="visit section" id="visita" aria-labelledby="titulo-visita">
-      <div class="wrap">
-        <h2 id="titulo-visita">Visítanos</h2>
-
-        <div class="visit-grid">
-          <div class="visit-info">
-            <h3>En Cocentaina</h3>
-            <address>
-              Avinguda de Xàtiva 5<br>
-              03820 Cocentaina (Alicante)
-            </address>
-            <a class="phone" href="tel:+34965590022">965 59 00 22</a>
-
-            <div class="hours">
-              <h3>Horario de ejemplo</h3>
-              <dl>
-                <div><dt>Lunes</dt><dd>Cerrado</dd></div>
-                <div><dt>Martes a sábado</dt><dd>09:00–16:30</dd></div>
-                <div><dt>Domingo</dt><dd>09:00–16:00</dd></div>
-              </dl>
-              <p>Confirma el horario por teléfono antes de venir.</p>
+    <!-- BOCADILLOS Y MENÚS -->
+    <section class="seccion" id="menus" aria-labelledby="menus-titulo">
+      <div class="envoltura">
+        <div class="cabeza aparece">
+          <p class="antetitulo">Almuerzos y comidas</p>
+          <h2 id="menus-titulo" class="titulo">Bocadillos <span class="caligrafia">de verdad</span></h2>
+          <p class="entrada">Más de treinta bocadillos, de la tortilla con longanizas al Senyoret con solomillo y foie. Todos en menú con bebida, cacahuetes, olivas y café.</p>
+        </div>
+        <div class="tarjetas">
+          <article class="tarjeta aparece">
+            <img src="img/bocadillos-xxl.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Dos bocadillos XXL en la mesa con platitos de olivas y cacahuetes">
+            <div class="tarjeta__txt">
+              <h3>Menú bocadillo</h3>
+              <p class="precios"><span><small>Medio</small>8,50 €</span><span><small>XXL</small>12,50 €</span></p>
+              <p>Elige entre clásicos, de la brasa, del mar, canarios o especialidades.</p>
             </div>
-          </div>
+          </article>
+          <article class="tarjeta aparece">
+            <img src="img/bocadillo-meloso.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Bocadillo Meloso de carrillera con patatas">
+            <div class="tarjeta__txt">
+              <h3>Meloso</h3>
+              <p class="precios"><span><small>Suplemento</small>+1,00 €</span></p>
+              <p>Carrillera con patatas. Sale en las reseñas.</p>
+            </div>
+          </article>
+          <article class="tarjeta aparece">
+            <img src="img/plato-hostalet.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Plato Hostalet con embutidos a la brasa, huevos fritos y patatas">
+            <div class="tarjeta__txt">
+              <h3>Menú Plato Hostalet</h3>
+              <p class="precios"><span>10,00 €</span></p>
+              <p>Longaniza, morcilla, chorizo, panceta, huevo y patatas.</p>
+            </div>
+          </article>
+          <article class="tarjeta aparece">
+            <img src="img/plato-premium.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Chuletas de cordero con patatas y verduras">
+            <div class="tarjeta__txt">
+              <h3>Plato Premium</h3>
+              <p class="precios"><span>15,00 €</span></p>
+              <p>Dos chuletas de cordero, patatas y dos huevos.</p>
+            </div>
+          </article>
+        </div>
+        <p class="nota-centro aparece">De lunes a viernes, <em>coquetes fregides</em>. <a href="carta/">Ver la carta completa →</a></p>
+      </div>
+    </section>
 
-          <div class="map-card">
-            <iframe title="Ubicación del Restaurante L’Hostalet en Google Maps" src="https://www.google.com/maps?q=38.7472373,-0.4398112&amp;z=17&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
-            <a class="button button-dark" href="https://www.google.com/maps/dir/?api=1&amp;destination=38.7472373%2C-0.4398112">Cómo llegar</a>
+    <!-- LA BRASA -->
+    <section class="seccion seccion--brasa" id="brasa" aria-labelledby="brasa-titulo">
+      <div class="envoltura">
+        <div class="cabeza aparece">
+          <p class="antetitulo">Especialidades</p>
+          <h2 id="brasa-titulo" class="titulo">La brasa <span class="caligrafia">de leña</span></h2>
+          <p class="entrada">Chuletón, secreto, cordero, parrilladas para compartir y también pescado y verduras. Todo al fuego de leña, a la vista.</p>
+        </div>
+        <div class="collage">
+          <figure class="c1 aparece"><img src="img/chuleton.webp" width="1400" height="800" loading="lazy" decoding="async" alt="Chuletón a la brasa servido con una caña"><figcaption>Chuletón a la brasa</figcaption></figure>
+          <figure class="c2 aparece"><img src="img/carne-brasa.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Lonchas de carne a la brasa con las marcas de la parrilla"><figcaption>Carne al corte</figcaption></figure>
+          <figure class="c3 aparece"><img src="img/parrillada.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Parrillada de carnes con verduras"><figcaption>Parrillada</figcaption></figure>
+          <figure class="c4 aparece"><img src="img/verduras-brasa.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Parrillada de verduras a la brasa"><figcaption>Verduras a la brasa</figcaption></figure>
+          <figure class="c5 aparece"><img src="img/lubina-brasa.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Filetes de lubina a la brasa con espárragos y berenjena"><figcaption>Lubina a la brasa</figcaption></figure>
+          <figure class="c6 aparece"><img src="img/secreto.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Secreto a la brasa cortado en tiras"><figcaption>Secreto</figcaption></figure>
+        </div>
+
+        <div class="canario aparece">
+          <div class="canario__txt">
+            <p class="antetitulo">Con acento canario</p>
+            <h3 class="titulo titulo--peq">Mojo, almogrote <span class="caligrafia">y barraquito</span></h3>
+            <p>Queso asado con mojo, papas arrugadas, bocadillos con almogrote y, para acabar, un barraquito o un cremaet.</p>
+          </div>
+          <div class="canario__fotos">
+            <img src="img/queso-asado.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Queso asado con mojo rojo y sésamo">
+            <img src="img/papas-mojo.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Papas arrugadas con mojo verde y mojo rojo">
+            <img src="img/cremaet.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Café en capas servido en vaso con limón">
           </div>
         </div>
+        <div class="centro aparece"><a class="boton boton--brasa" href="tel:+34965590022">Reserva tu brasa · 965 59 00 22</a></div>
+      </div>
+    </section>
+
+    <!-- EL LOCAL -->
+    <section class="seccion seccion--clara" id="local" aria-labelledby="local-titulo">
+      <div class="envoltura">
+        <div class="cabeza aparece">
+          <p class="antetitulo">Avinguda de Xàtiva, 5</p>
+          <h2 id="local-titulo" class="titulo">L’Hostalet <span class="caligrafia">por dentro</span></h2>
+          <p class="entrada">Comedor con vigas y zócalo de azulejo, chimenea para el invierno y terraza en la plaza.</p>
+        </div>
+        <div class="galeria" data-galeria>
+          <button class="g g--alta" data-src="img/fachada-vertical.webp"><img src="img/fachada-vertical.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Fachada de L’Hostalet con barricas en la entrada"></button>
+          <button class="g g--ancha" data-src="img/comedor.webp"><img src="img/comedor.webp" width="1400" height="900" loading="lazy" decoding="async" alt="Comedor principal con mesas vestidas"></button>
+          <button class="g" data-src="img/chimenea.webp"><img src="img/chimenea.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Chimenea encendida junto a una mesa con vino y cerveza"></button>
+          <button class="g" data-src="img/azulejo.webp"><img src="img/azulejo.webp" width="1200" height="800" loading="lazy" decoding="async" alt="Rótulo de azulejo pintado con el nombre L’Hostalet"></button>
+          <button class="g g--ancha" data-src="img/comedor-2.webp"><img src="img/comedor-2.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Comedor con vigas de madera y ventanales"></button>
+          <button class="g" data-src="img/huevos-rotos.webp"><img src="img/huevos-rotos.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Huevos rotos con jamón, chistorra y pimientos"></button>
+          <button class="g" data-src="img/terraza-brasa.webp"><img src="img/terraza-brasa.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Zona de la barbacoa exterior"></button>
+          <button class="g g--alta" data-src="img/croquetas.webp"><img src="img/croquetas.webp" width="900" height="1200" loading="lazy" decoding="async" alt="Croquetas caseras sobre salsa"></button>
+          <button class="g" data-src="img/comedor-3.webp"><img src="img/comedor-3.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Otra vista del comedor con zócalo de azulejo"></button>
+          <button class="g" data-src="img/bocadillo-blanco-negro.webp"><img src="img/bocadillo-blanco-negro.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Bocadillo de morcilla y longaniza a la brasa con pimiento"></button>
+          <button class="g" data-src="img/torrijas.webp"><img src="img/torrijas.webp" width="1200" height="900" loading="lazy" decoding="async" alt="Torrijas con helado y sirope"></button>
+          <button class="g g--ancha" data-src="img/fachada.webp"><img src="img/fachada.webp" width="1400" height="1050" loading="lazy" decoding="async" alt="Entrada de L’Hostalet con cipreses en maceta"></button>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESEÑAS -->
+    <section class="seccion" id="resenas" aria-labelledby="resenas-titulo">
+      <div class="envoltura">
+        <div class="cabeza aparece">
+          <p class="antetitulo"><span class="estrella">★</span> 4,3 en Google · 512 reseñas</p>
+          <h2 id="resenas-titulo" class="titulo">Lo que <span class="caligrafia">dicen</span></h2>
+        </div>
+        <div class="resenas">
+          <blockquote class="resena resena--grande aparece"><p>«Lugar para repetir, platos generosos, comida muy buena, servicio de 10.»</p><footer>A. M. G. · Google</footer></blockquote>
+          <blockquote class="resena aparece"><p>«Espectacular, bocadillo XXL buenísimo carrillada con patatas lo recomiendo 100%»</p><footer>Reseña en Google</footer></blockquote>
+          <blockquote class="resena aparece"><p>«El queso asado con mojo para morirse... la barbacoa buenísima!!!»</p><footer>Reseña en Google</footer></blockquote>
+          <blockquote class="resena aparece"><p>«Gente encantadora que te ayudaba en todo momento. La comida buena y abundante.»</p><footer>Rosa C. · Tripadvisor</footer></blockquote>
+          <blockquote class="resena aparece"><p>«Un local muy acogedor y tradicional.»</p><footer>Alcoyana · Google</footer></blockquote>
+        </div>
+      </div>
+    </section>
+
+    <!-- HORARIO Y UBICACIÓN -->
+    <section class="seccion seccion--clara" id="horario" aria-labelledby="horario-titulo">
+      <div class="envoltura dos-col dos-col--arriba">
+        <div class="aparece">
+          <p class="antetitulo">Cuándo venir</p>
+          <h2 id="horario-titulo" class="titulo">Horario</h2>
+          <table class="horario">
+            <caption class="visualmente-oculto">Horario de apertura de L’Hostalet</caption>
+            <tbody>
+              <tr data-dia="1"><th scope="row">Lunes</th><td>Cerrado</td></tr>
+              <tr data-dia="2"><th scope="row">Martes</th><td>8:00 – 17:00</td></tr>
+              <tr data-dia="3"><th scope="row">Miércoles</th><td>8:00 – 17:00</td></tr>
+              <tr data-dia="4"><th scope="row">Jueves</th><td>8:00 – 17:00</td></tr>
+              <tr data-dia="5"><th scope="row">Viernes</th><td>8:00 – 17:00 · 20:00 – 23:30</td></tr>
+              <tr data-dia="6"><th scope="row">Sábado</th><td>8:00 – 17:00 · 20:00 – 23:30</td></tr>
+              <tr data-dia="0"><th scope="row">Domingo</th><td>8:00 – 17:00</td></tr>
+            </tbody>
+          </table>
+          <p class="estado estado--claro" data-estado></p>
+          <a class="boton boton--oscuro" href="tel:+34965590022">Llamar · 965 59 00 22</a>
+        </div>
+        <div class="aparece" id="llegar">
+          <p class="antetitulo">Dónde estamos</p>
+          <h2 class="titulo">Cómo llegar</h2>
+          <address class="direccion">Avinguda de Xàtiva, 5<br>03820 Cocentaina (Alicante)</address>
+          <div class="mapa">
+            <iframe title="Mapa de Google con la ubicación de L’Hostalet en Cocentaina" src="https://www.google.com/maps?q=Restaurant+L'Hostalet,+Avinguda+de+X%C3%A0tiva+5,+Cocentaina&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+          </div>
+          <a class="boton boton--claro-oscuro" href="https://maps.google.com/?cid=15285446314959779140" target="_blank" rel="noopener">Abrir en Google Maps</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- CIERRE -->
+    <section class="cierre" aria-labelledby="cierre-titulo">
+      <img class="cierre__foto" src="img/chimenea.webp" width="900" height="1200" loading="lazy" decoding="async" alt="">
+      <div class="cierre__velo" aria-hidden="true"></div>
+      <div class="envoltura cierre__in aparece">
+        <img class="cierre__icono" src="marca/favicon.svg" width="72" height="72" alt="">
+        <h2 id="cierre-titulo" class="titulo titulo--claro">¿Te guardamos <span class="caligrafia">mesa?</span></h2>
+        <p>Las reservas son por teléfono. Llámanos y te la dejamos preparada.</p>
+        <a class="boton boton--brasa boton--enorme" href="tel:+34965590022">
+          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.58 3.6a1 1 0 01-.25 1z"/></svg>
+          965 59 00 22
+        </a>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <p class="wrap">Demo preparada por PuntoZero · <a href="https://puntozerosl.es">puntozerosl.es</a></p>
+  <footer class="pie">
+    <div class="envoltura pie__in">
+      <img src="marca/logo-negativo.svg" width="170" height="117" alt="L’Hostalet · Restaurante Brasería" loading="lazy">
+      <div>
+        <p>Avinguda de Xàtiva, 5 · 03820 Cocentaina</p>
+        <p><a href="tel:+34965590022">965 59 00 22</a> · <a href="https://www.instagram.com/restaurante_hostalet/" target="_blank" rel="noopener">@restaurante_hostalet</a></p>
+        <p><a href="carta/">Carta</a> · <a href="#horario">Horario</a> · <a href="#llegar">Cómo llegar</a></p>
+      </div>
+      <p class="pie__copy">© L’Hostalet</p>
+    </div>
   </footer>
+
+  <a class="llamar-fijo" href="tel:+34965590022" aria-label="Llamar para reservar al 965 59 00 22">
+    <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 006.6 6.6l2.2-2.2a1 1 0 011-.25 11.4 11.4 0 003.6.58 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.58 3.6a1 1 0 01-.25 1z"/></svg>
+    Llamar · 965 59 00 22
+  </a>
+
+  <dialog class="visor" id="visor" aria-label="Foto ampliada">
+    <button class="visor__cerrar" data-cerrar aria-label="Cerrar">✕</button>
+    <button class="visor__nav visor__nav--ant" data-ant aria-label="Foto anterior">‹</button>
+    <img alt="">
+    <button class="visor__nav visor__nav--sig" data-sig aria-label="Foto siguiente">›</button>
+  </dialog>
+
+  <script src="main.js" defer></script>
 </body>
 </html>

@@ -1,0 +1,644 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L’Hostalet · Restaurante Brasería | Carta</title>
+    <meta name="description" content="Carta digital de L’Hostalet, restaurante brasería en Cocentaina: bocadillos, menús, menú del día, brasa y cafés.">
+    <link rel="icon" type="image/svg+xml" href="logo.svg">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Cormorant+SC:wght@500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --lc-bg: #f2eadc;
+            --lc-card: #fbf6ec;
+            --lc-dark: #1f1d1b;
+            --lc-ink: #1d1815;
+            --lc-muted: #6e5d4a;
+            --lc-accent: #b8892f;
+            --lc-accent-soft: #d9be85;
+            --lc-rule: #2a221b;
+            --lc-burgundy: #a8471b;
+        }
+
+        body {
+            background:
+                radial-gradient(1200px 600px at 50% -100px, rgba(224,123,57,0.10), transparent 60%),
+                var(--lc-bg);
+            color: var(--lc-ink);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 17px;
+        }
+
+        .font-display { font-family: 'Cinzel', 'Cormorant SC', serif; letter-spacing: 0.04em; }
+        .font-script  { font-family: 'Cormorant SC', serif; letter-spacing: 0.06em; }
+        .font-body    { font-family: 'Cormorant Garamond', Georgia, serif; }
+
+        .text-lc-dark   { color: var(--lc-ink); }
+        .text-lc-muted  { color: var(--lc-muted); }
+        .text-lc-accent { color: var(--lc-accent); }
+        .text-lc-burg   { color: var(--lc-burgundy); }
+        .bg-lc-card     { background-color: var(--lc-card); }
+        .bg-lc-dark     { background-color: var(--lc-dark); }
+        .bg-lc-bg       { background-color: var(--lc-bg); }
+        .border-lc-dark { border-color: var(--lc-dark); }
+        .border-lc-accent { border-color: var(--lc-accent); }
+
+        .paper {
+            background-color: var(--lc-card);
+            background-image:
+                radial-gradient(rgba(20,18,16,0.025) 1px, transparent 1px),
+                radial-gradient(rgba(20,18,16,0.03)  1px, transparent 1px);
+            background-size: 6px 6px, 11px 11px;
+            background-position: 0 0, 3px 3px;
+        }
+
+        .dot-leader {
+            flex: 1 1 auto;
+            margin: 0 0.5rem 0.32rem 0.5rem;
+            border-bottom: 1.5px dotted rgba(20,18,16,0.55);
+            min-width: 1.5rem;
+        }
+
+        .category-card {
+            position: relative;
+            background: var(--lc-card);
+            border: 1.5px solid var(--lc-rule);
+            box-shadow:
+                0 1px 0 rgba(20,18,16,0.04),
+                0 8px 18px -10px rgba(20,18,16,0.18);
+            transition: transform .18s ease, box-shadow .18s ease;
+        }
+        .category-card:active { transform: scale(0.97); }
+        .category-card::before,
+        .category-card::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--lc-accent), transparent);
+        }
+        .category-card::before { top: 8px; }
+        .category-card::after  { bottom: 8px; }
+
+        .fade-in { animation: fadeIn .35s ease-out both; }
+        @keyframes fadeIn { from {opacity:0; transform: translateY(6px);} to {opacity:1; transform:none;} }
+
+        .hidden-scroll::-webkit-scrollbar { display: none; }
+
+        /* Ornament hr */
+        .ornament {
+            display: flex; align-items: center; justify-content: center;
+            gap: 0.75rem; color: var(--lc-accent); opacity: .85;
+        }
+        .ornament::before, .ornament::after {
+            content: ""; height: 1px; flex: 1; max-width: 80px;
+            background: linear-gradient(90deg, transparent, var(--lc-accent), transparent);
+        }
+
+        /* Drop cap on the section title */
+        .section-title {
+            font-family: 'Cinzel', serif;
+            font-weight: 600;
+            letter-spacing: 0.22em;
+            text-transform: uppercase;
+        }
+
+        /* Sticky header backdrop */
+        header.lc-header {
+            background:
+                linear-gradient(180deg, rgba(255,253,247,0.96) 0%, rgba(241,233,216,0.85) 100%);
+            backdrop-filter: saturate(140%) blur(6px);
+            -webkit-backdrop-filter: saturate(140%) blur(6px);
+            border-bottom: 1px solid rgba(20,18,16,0.12);
+        }
+
+        /* Modal slide */
+        #detail, #legend {
+            transform: translateY(100%);
+            transition: transform .45s cubic-bezier(.2,.7,.2,1);
+        }
+        #detail.open, #legend.open { transform: translateY(0); }
+
+        .alergeno-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.25rem 0.65rem;
+            border-radius: 999px;
+            border: 1px solid rgba(168,71,27,0.35);
+            background: rgba(168,71,27,0.06);
+            color: var(--lc-burgundy);
+            font-family: 'Cormorant Garamond', Georgia, serif;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+    </style>
+</head>
+
+<body class="text-lc-dark">
+
+    <!-- HEADER ----------------------------------------------------------- -->
+    <header class="lc-header sticky top-0 z-40">
+        <div class="max-w-2xl mx-auto relative min-h-[5.5rem]">
+            <button id="btn-back" onclick="goBack()"
+                class="hidden absolute left-3 top-1/2 -translate-y-1/2 text-xs px-3 py-1.5 rounded-full border border-lc-dark bg-white/70 hover:bg-lc-dark hover:text-white transition font-display tracking-widest uppercase">
+                ← Volver
+            </button>
+
+            <img id="header-brand" src="cabecera-hostalet.svg" alt="L’Hostalet, restaurante brasería"
+                 class="w-full h-auto block select-none">
+        </div>
+    </header>
+
+    <!-- MAIN ------------------------------------------------------------- -->
+    <main class="max-w-2xl mx-auto px-4 sm:px-6 pb-24">
+
+        <!-- Vista categorías -->
+        <section id="view-categories" class="fade-in pt-6">
+            <div class="ornament my-6">
+                <span class="font-display text-lg tracking-[0.4em] uppercase">Carta</span>
+            </div>
+
+            <p class="text-center text-lc-muted italic text-base mb-8">
+                Brasa, tradición y sabor de Cocentaina
+            </p>
+
+            <div id="grid-categories" class="grid grid-cols-2 gap-4 sm:gap-5"></div>
+
+            <div class="ornament my-10">
+                <span class="font-display text-xs tracking-[0.5em] uppercase">· l’hostalet ·</span>
+            </div>
+
+            <p class="text-[12px] text-center text-lc-muted italic px-4 leading-relaxed">
+                Avinguda de Xàtiva, 5 · Cocentaina · <a href="tel:+34965590022" class="font-semibold not-italic underline decoration-dotted">965 59 00 22</a><br>
+                Estos productos pueden contener sustancias alergénicas; si usted es alérgico consulte con los empleados del establecimiento.<br>
+                Tenemos a su disposición las fichas técnicas de los platos.
+            </p>
+
+            <button onclick="openLegend()"
+                class="mx-auto mt-4 block text-xs tracking-[0.2em] uppercase underline decoration-dotted text-lc-accent hover:text-lc-burg transition font-display">
+                Ver leyenda de alérgenos
+            </button>
+        </section>
+
+        <!-- Vista platos -->
+        <section id="view-items" class="hidden fade-in pt-4">
+            <header class="my-6">
+                <div class="ornament mb-3">
+                    <span id="section-title" class="section-title text-xl sm:text-2xl text-lc-dark">CATEGORÍA</span>
+                </div>
+                <p id="section-subtitle" class="text-center text-lc-muted italic text-sm hidden"></p>
+            </header>
+
+            <p id="price-header" class="hidden text-center text-xs tracking-[0.3em] uppercase text-lc-muted font-display mb-4">
+                <span>Media ración</span> · <span>Ración</span>
+            </p>
+            <p id="wine-header" class="hidden text-center text-xs tracking-[0.3em] uppercase text-lc-muted font-display mb-4">
+                <span>Copa</span> · <span>Botella</span>
+            </p>
+
+            <ul id="list-items" class="grid grid-cols-2 gap-3 sm:gap-4 auto-rows-fr"></ul>
+        </section>
+
+    </main>
+
+    <!-- MODAL DETAIL ----------------------------------------------------- -->
+    <div id="detail" class="fixed inset-0 z-50 bg-lc-bg overflow-y-auto">
+        <button onclick="closeDetail()"
+            class="absolute top-5 right-5 w-11 h-11 rounded-full bg-lc-dark text-white text-xl font-bold shadow-lg hover:scale-105 transition flex items-center justify-center"
+            aria-label="Cerrar">✕</button>
+
+        <div class="max-w-md mx-auto px-6 pt-16 pb-12">
+
+            <div class="ornament mb-2">
+                <span class="font-display text-[11px] tracking-[0.5em] uppercase text-lc-accent" id="detail-cat">PLATO</span>
+            </div>
+
+            <h2 id="detail-name" class="font-display text-3xl sm:text-4xl text-lc-dark text-center leading-tight uppercase tracking-wide mb-6">
+            </h2>
+
+            <div id="detail-img-wrap" class="hidden mb-6 rounded-3xl overflow-hidden border-4 border-lc-card shadow-2xl ring-1 ring-lc-dark/10 aspect-[4/3]">
+                <img id="detail-img" src="" alt="" class="w-full h-full object-cover"
+                     onerror="this.parentElement.classList.add('hidden');">
+            </div>
+
+            <div class="paper rounded-2xl border border-lc-dark/15 shadow-md p-6 sm:p-8 mb-6">
+
+                <div id="detail-prices" class="flex items-end justify-center gap-8 sm:gap-12 mb-6">
+                    <!-- filled dynamically -->
+                </div>
+
+                <div id="detail-ingredients-block" class="hidden text-center">
+                    <h4 class="font-display text-[11px] tracking-[0.5em] uppercase text-lc-muted mb-2">Ingredientes</h4>
+                    <p id="detail-ingredients" class="italic text-lc-dark leading-relaxed text-lg"></p>
+                </div>
+
+                <div id="detail-alergenos-block" class="hidden text-center mt-6">
+                    <h4 class="font-display text-[11px] tracking-[0.5em] uppercase text-lc-muted mb-2">Alérgenos</h4>
+                    <div id="detail-alergenos" class="flex flex-wrap justify-center gap-2"></div>
+                </div>
+
+                <div id="detail-note" class="hidden mt-6 text-center text-sm text-lc-muted italic"></div>
+            </div>
+
+            <button onclick="closeDetail()"
+                class="w-full bg-lc-dark text-white py-4 rounded-full font-display tracking-[0.3em] uppercase text-xs hover:opacity-90 active:scale-95 transition">
+                Regresar a la carta
+            </button>
+
+            <p class="mt-8 text-center font-display text-[11px] tracking-[0.5em] uppercase text-lc-accent/70">· L’Hostalet ·</p>
+        </div>
+    </div>
+
+    <!-- MODAL LEYENDA DE ALÉRGENOS ---------------------------------------- -->
+    <div id="legend" class="fixed inset-0 z-50 bg-lc-bg overflow-y-auto">
+        <button onclick="closeLegend()"
+            class="absolute top-5 right-5 w-11 h-11 rounded-full bg-lc-dark text-white text-xl font-bold shadow-lg hover:scale-105 transition flex items-center justify-center"
+            aria-label="Cerrar">✕</button>
+
+        <div class="max-w-md mx-auto px-6 pt-16 pb-12">
+
+            <div class="ornament mb-2">
+                <span class="font-display text-[11px] tracking-[0.5em] uppercase text-lc-accent">Información</span>
+            </div>
+
+            <h2 class="font-display text-3xl sm:text-4xl text-lc-dark text-center leading-tight uppercase tracking-wide mb-8">
+                Alérgenos
+            </h2>
+
+            <div class="paper rounded-2xl border border-lc-dark/15 shadow-md p-6 sm:p-8 mb-6">
+                <ul id="legend-list" class="grid grid-cols-1 gap-3">
+                    <!-- filled dynamically -->
+                </ul>
+            </div>
+
+            <p class="text-[12px] text-center text-lc-muted italic px-2 leading-relaxed mb-8">
+                Estos productos pueden contener sustancias alergénicas; si usted es alérgico consulte con los empleados del establecimiento. Tenemos a su disposición las fichas técnicas de los platos.
+            </p>
+
+            <button onclick="closeLegend()"
+                class="w-full bg-lc-dark text-white py-4 rounded-full font-display tracking-[0.3em] uppercase text-xs hover:opacity-90 active:scale-95 transition">
+                Cerrar
+            </button>
+        </div>
+    </div>
+
+    <!-- DATA + APP ------------------------------------------------------- -->
+    <script>
+        // ---------- DATA ------------------------------------------------
+        const categorias = [
+            { id: 'Clásicos',               tagline: 'Bocadillos de siempre' },
+            { id: 'De la Brasa',            tagline: 'Bocadillos a la brasa' },
+            { id: 'Del Mar',                tagline: 'Bocadillos marineros' },
+            { id: 'Estilo Canario',         tagline: 'Almogrote y mojo' },
+            { id: 'Para Carnívoros',        tagline: 'Bocadillos contundentes' },
+            { id: 'Especialidades',         tagline: 'Los de la casa' },
+            { id: 'Menús',                  tagline: 'Bocadillo o plato, con bebida' },
+            { id: 'Menú del Día',           tagline: '15 € · cambia cada día' },
+            { id: 'Brasa y Raciones',       tagline: 'Para compartir' },
+            { id: 'Cafés',                  tagline: 'Para acabar' }
+        ];
+
+        const IMG = (slug) => `imagenes/${slug}.webp`;
+
+        // Los 14 alérgenos de declaración obligatoria (Reglamento UE 1169/2011)
+        const ALERGENOS_INFO = {
+            'Gluten':            { icon: '🌾', nombre: 'Gluten' },
+            'Crustáceos':        { icon: '🦐', nombre: 'Crustáceos' },
+            'Huevo':             { icon: '🥚', nombre: 'Huevos' },
+            'Pescado':           { icon: '🐟', nombre: 'Pescado' },
+            'Cacahuetes':        { icon: '🥜', nombre: 'Cacahuetes' },
+            'Soja':              { icon: '🫘', nombre: 'Soja' },
+            'Leche':             { icon: '🥛', nombre: 'Leche y derivados' },
+            'Frutos de cáscara': { icon: '🌰', nombre: 'Frutos de cáscara' },
+            'Apio':              { icon: '🥬', nombre: 'Apio' },
+            'Mostaza':           { icon: '🟡', nombre: 'Mostaza' },
+            'Sésamo':            { icon: '⚪', nombre: 'Granos de sésamo' },
+            'Sulfitos':          { icon: '🍷', nombre: 'Dióxido de azufre y sulfitos' },
+            'Altramuces':        { icon: '🫛', nombre: 'Altramuces' },
+            'Moluscos':          { icon: '🐚', nombre: 'Moluscos' },
+        };
+
+        // Bocadillos: se sirven en menú (medio 8,50 € · XXL 12,50 €) con bebida,
+        // cacahuetes, olivas y café. En cada uno se indica el suplemento.
+        const SIN = 'Sin suplemento';
+        const NOTA_BOC = 'Precio en menú: medio bocadillo 8,50 € · bocadillo XXL 12,50 €, con bebida, cacahuetes, olivas y café. El suplemento se suma al menú.';
+
+        const platos = [
+            // ---------------- CLÁSICOS ---------------------------------
+            { categoria:'Clásicos', nombre:'Tortilongi', precio:SIN, ingredientes:'Tortilla y longanizas.', note:NOTA_BOC },
+            { categoria:'Clásicos', nombre:'Equipo',     precio:SIN, ingredientes:'Lomo, bacon, huevo y queso.', note:NOTA_BOC },
+            { categoria:'Clásicos', nombre:'Serranito',  precio:SIN, ingredientes:'Lomo, jamón y pimiento.', note:NOTA_BOC },
+            { categoria:'Clásicos', nombre:'Americano',  precio:SIN, ingredientes:'Bacon, huevo, queso y salsa barbacoa.', note:NOTA_BOC },
+            { categoria:'Clásicos', nombre:'Clásico',    precio:SIN, ingredientes:'Lomo, queso y tomate.', note:NOTA_BOC },
+            { categoria:'Clásicos', nombre:'Chivito',    precio:'+0,50 €', ingredientes:'Lechuga, tomate, lomo, queso, bacon, huevo y mayonesa.', note:NOTA_BOC },
+            { categoria:'Clásicos', nombre:'Pollo BBQ',  precio:'+0,50 €', ingredientes:'Pechuga de pollo, bacon, queso y salsa barbacoa.', note:NOTA_BOC },
+
+            // ---------------- DE LA BRASA ------------------------------
+            { categoria:'De la Brasa', foto:IMG('blanco-y-negro'), nombre:'Blanco y Negro', precio:SIN, ingredientes:'Morcilla y longaniza.', note:NOTA_BOC },
+            { categoria:'De la Brasa', nombre:'Hostalet',       precio:SIN, ingredientes:'Chistorra, bacon y queso.', note:NOTA_BOC },
+            { categoria:'De la Brasa', nombre:'Gran Hostalet',  precio:SIN, ingredientes:'Chistorra, bacon, queso y huevo.', note:NOTA_BOC },
+            { categoria:'De la Brasa', nombre:'Semáforo',       precio:SIN, ingredientes:'Morcilla, longaniza y chorizo.', note:NOTA_BOC },
+            { categoria:'De la Brasa', nombre:'Gery',           precio:'+0,50 €', ingredientes:'Panceta, cebolla caramelizada y queso de cabra.', note:NOTA_BOC },
+            { categoria:'De la Brasa', nombre:'Doble Fuego',    precio:'+0,50 €', ingredientes:'Longaniza y panceta.', note:NOTA_BOC },
+
+            // ---------------- DEL MAR ----------------------------------
+            { categoria:'Del Mar', nombre:'Mediterráneo', precio:SIN, ingredientes:'Lechuga, atún, mayonesa, tomate y cebolla.', note:NOTA_BOC },
+            { categoria:'Del Mar', nombre:'Madrileño',    precio:SIN, ingredientes:'Calamar a la romana y mayonesa.', note:NOTA_BOC },
+            { categoria:'Del Mar', nombre:'Sirenita',     precio:'+0,50 €', ingredientes:'Sepia con picadillo.', note:NOTA_BOC },
+            { categoria:'Del Mar', nombre:'Cantábrico',   precio:'+0,50 €', ingredientes:'Queso blanco y anchoas.', note:NOTA_BOC },
+            { categoria:'Del Mar', nombre:'Salmonete',    precio:'+1,00 €', ingredientes:'Queso blanco y salmón.', note:NOTA_BOC },
+
+            // ---------------- ESTILO CANARIO ---------------------------
+            { categoria:'Estilo Canario', nombre:'Guanche', precio:SIN, ingredientes:'Pechuga de pollo estilo canario y queso.', note:NOTA_BOC },
+            { categoria:'Estilo Canario', nombre:'Teide',   precio:SIN, ingredientes:'Pechuga de pollo, almogrote y rúcula.', note:NOTA_BOC },
+            { categoria:'Estilo Canario', foto:IMG('queso-asado'), nombre:'Palmero', precio:'+1,00 €', ingredientes:'Queso asado, cebolla caramelizada y mojo rojo.', note:NOTA_BOC },
+
+            // ---------------- PARA CARNÍVOROS --------------------------
+            { categoria:'Para Carnívoros', nombre:'Toni',       precio:SIN, ingredientes:'Figatells, huevo, pimiento verde y patata.', note:NOTA_BOC },
+            { categoria:'Para Carnívoros', nombre:'Quesomillo', precio:'+1,00 €', ingredientes:'Solomillo y salsa de queso.', note:NOTA_BOC },
+            { categoria:'Para Carnívoros', nombre:'Dayana',     precio:'+1,00 €', ingredientes:'Pechuga, bacon, queso, tomate y mayonesa.', note:NOTA_BOC },
+            { categoria:'Para Carnívoros', foto:IMG('meloso'), nombre:'Meloso', precio:'+1,00 €', ingredientes:'Carrillera con patatas.', note:NOTA_BOC },
+            { categoria:'Para Carnívoros', nombre:'Socarrat',   precio:'+1,00 €', ingredientes:'Ternera, ajos tiernos y tomate.', note:NOTA_BOC },
+            { categoria:'Para Carnívoros', nombre:'Montadito Ibérico', precio:'+1,50 €', ingredientes:'Filete de potro, jamón y tomate rallado.', note:NOTA_BOC },
+
+            // ---------------- ESPECIALIDADES ---------------------------
+            { categoria:'Especialidades', nombre:'Cremoso',     precio:SIN, ingredientes:'Pechuga de pollo, queso de cabra, cebolla caramelizada y miel mostaza.', note:NOTA_BOC },
+            { categoria:'Especialidades', nombre:'Dulce Fuego', precio:SIN, ingredientes:'Sobrasada, queso y miel.', note:NOTA_BOC },
+            { categoria:'Especialidades', nombre:'Brascada',    precio:'+1,00 €', ingredientes:'Ternera, jamón y cebolla.', note:NOTA_BOC },
+            { categoria:'Especialidades', nombre:'El Senyoret', precio:'+1,50 €', ingredientes:'Solomillo, cebolla caramelizada y foie.', note:NOTA_BOC },
+            { categoria:'Especialidades', nombre:'El Potro',    precio:'+1,50 €', ingredientes:'Filete de potro, ajos tiernos y queso.', note:NOTA_BOC },
+
+            // ---------------- MENÚS ------------------------------------
+            { categoria:'Menús', foto:IMG('bocadillos-xxl'), nombre:'Menú Medio Bocadillo', precio:'8,50 €',
+              ingredientes:'Medio bocadillo a elegir, bebida, cacahuetes, olivas y café.' },
+            { categoria:'Menús', foto:IMG('bocadillo-queso'), nombre:'Menú Bocadillo XXL', precio:'12,50 €',
+              ingredientes:'Bocadillo XXL a elegir, bebida, cacahuetes, olivas y café.' },
+            { categoria:'Menús', foto:IMG('menu-plato-hostalet'), nombre:'Menú Plato Hostalet', precio:'10,00 €',
+              ingredientes:'Longaniza, morcilla, chorizo, panceta, huevo y patatas. Con bebida, cacahuetes, olivas y café.' },
+            { categoria:'Menús', foto:IMG('menu-plato-premium'), nombre:'Menú Plato Hostalet Premium', precio:'15,00 €',
+              ingredientes:'2 chuletas de cordero, patatas y 2 huevos. Con bebida, cacahuetes, olivas y café.' },
+
+            // ---------------- MENÚ DEL DÍA -----------------------------
+            { categoria:'Menú del Día', foto:IMG('comedor'), nombre:'Menú del Día', precio:'15 €',
+              ingredientes:'2 entrantes para compartir a elegir, plato principal, postre, café y una bebida por persona.',
+              note:'Los platos cambian cada día. Pregunte al camarero por los de hoy.' },
+            { categoria:'Menú del Día', foto:IMG('ensaladilla'), nombre:'Entrantes para compartir', precio:'Incluido',
+              ingredientes:'Por ejemplo: delicias de queso, tomate con capellán, mini burguer, pulpitos en su salsa, berenjena a la llama, atún a la plancha, ensaladilla rusa o salmorejo.',
+              note:'Ejemplo de una carta reciente. Los platos cambian cada día.' },
+            { categoria:'Menú del Día', foto:IMG('secreto-brasa'), nombre:'Plato principal', precio:'Incluido',
+              ingredientes:'Por ejemplo: secreto a la brasa, panceta con costillas a la brasa, chuleta de pavo a la brasa, sardinas a la brasa, merluza o tilapia a la plancha, arroz de bacalao o macarrones carbonara.',
+              note:'Ejemplo de una carta reciente. Los platos cambian cada día.' },
+            { categoria:'Menú del Día', foto:IMG('torrijas'), nombre:'Postre', precio:'Incluido',
+              ingredientes:'Por ejemplo: tarta de limón, de nocilla o de queso, flan de choco blanco y anacardos, flan de café, manzana al horno, mousse de gofio, contessa o fruta.',
+              note:'Ejemplo de una carta reciente. Los postres cambian cada día.' },
+
+            // ---------------- BRASA Y RACIONES -------------------------
+            { categoria:'Brasa y Raciones', foto:IMG('chuleton'),       nombre:'Chuletón a la Brasa',            precio:'Consultar' },
+            { categoria:'Brasa y Raciones', foto:IMG('parrillada'),     nombre:'Parrillada de Carne',            precio:'Consultar' },
+            { categoria:'Brasa y Raciones', foto:IMG('secreto-brasa'),  nombre:'Secreto a la Brasa',             precio:'Consultar' },
+            { categoria:'Brasa y Raciones', foto:IMG('menu-plato-premium'), nombre:'Chuletas de Cordero a la Brasa', precio:'Consultar' },
+            { categoria:'Brasa y Raciones', foto:IMG('lubina'),         nombre:'Filetes de Lubina a la Brasa',   precio:'Consultar' },
+            { categoria:'Brasa y Raciones', foto:IMG('verduras-brasa'), nombre:'Parrillada de Verduras a la Brasa', precio:'Consultar' },
+            { categoria:'Brasa y Raciones', foto:IMG('queso-asado'),    nombre:'Queso Asado con Mojo',           precio:'Consultar' },
+            { categoria:'Brasa y Raciones', foto:IMG('papas-mojo'),     nombre:'Papas Arrugadas con Mojo',       precio:'Consultar' },
+            { categoria:'Brasa y Raciones', foto:IMG('huevos-rotos'),   nombre:'Huevos Rotos con Jamón y Chistorra', precio:'Consultar' },
+            { categoria:'Brasa y Raciones', foto:IMG('croquetas'),      nombre:'Croquetas',                      precio:'Consultar' },
+            { categoria:'Brasa y Raciones', foto:IMG('calamares'),      nombre:'Calamares',                      precio:'Consultar' },
+            { categoria:'Brasa y Raciones', foto:IMG('salmon'),         nombre:'Salmón',                         precio:'Consultar' },
+
+            // ---------------- CAFÉS ------------------------------------
+            { categoria:'Cafés', nombre:'Café',          precio:'Incluido', note:'El café va incluido en todos los menús.' },
+            { categoria:'Cafés', nombre:'Leche y Leche', precio:'+0,30 €', note:'Suplemento sobre el café del menú.' },
+            { categoria:'Cafés', foto:IMG('cafe-cremaet'), nombre:'Cremaet', precio:'+0,50 €', note:'Suplemento sobre el café del menú.' },
+            { categoria:'Cafés', nombre:'Barraquito',    precio:'+0,80 €', note:'Suplemento sobre el café del menú.' },
+        ];
+
+        // Assign deterministic ids
+        platos.forEach((p, i) => p.id = i + 1);
+
+        const notaBocadillos = 'Bocadillos en <strong>menú</strong>: medio <strong>8,50 €</strong> · XXL <strong>12,50 €</strong>, con bebida, cacahuetes, olivas y café. Junto al nombre, el suplemento.';
+        const notes = {
+            'Clásicos': notaBocadillos,
+            'De la Brasa': notaBocadillos,
+            'Del Mar': notaBocadillos,
+            'Estilo Canario': notaBocadillos,
+            'Para Carnívoros': notaBocadillos,
+            'Especialidades': notaBocadillos,
+            'Menús': 'Todos los menús incluyen <strong>bebida, cacahuetes, olivas y café</strong>. De lunes a viernes, <em>coquetes fregides</em>.',
+            'Menú del Día': '<strong>15 €</strong> con café y una bebida por persona. Los platos cambian a diario: ejemplo de una carta reciente.',
+            'Brasa y Raciones': 'Carnes, pescados y verduras hechos en nuestra brasa. Precio según pieza: <strong>consulte al camarero</strong>.',
+            'Cafés': 'El café va incluido en los menús; estos son los suplementos.',
+        };
+
+        // ---------- RENDER ---------------------------------------------
+        const $ = (id) => document.getElementById(id);
+        const escapeHtml = (s) => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);
+
+        function alergenoIcon(a) {
+            const base = a.replace(/\s*\(trazas\)/i, '').trim();
+            return (ALERGENOS_INFO[base] && ALERGENOS_INFO[base].icon) || '⚠️';
+        }
+        function alergenoChip(a) {
+            return `<span class="alergeno-chip">${alergenoIcon(a)} ${escapeHtml(a)}</span>`;
+        }
+
+        function renderCategories() {
+            const grid = $('grid-categories');
+            grid.innerHTML = categorias.map((c, i) => `
+                <button onclick="openCategory('${c.id.replace(/'/g, "\\'")}')"
+                    class="category-card rounded-2xl px-3 py-7 flex flex-col items-center justify-center text-center min-h-[9rem] hover:shadow-lg">
+                    <div class="font-display text-[10px] tracking-[0.5em] uppercase text-lc-accent mb-1">${String(i+1).padStart(2,'0')}</div>
+                    <div class="font-display text-lg sm:text-xl text-lc-dark uppercase ${c.id.length > 12 ? 'tracking-[0.06em]' : 'tracking-[0.16em]'} leading-tight">${escapeHtml(c.id)}</div>
+                    <div class="mt-2 font-body italic text-sm text-lc-muted">${escapeHtml(c.tagline)}</div>
+                </button>
+            `).join('');
+        }
+
+        function priceTag(p) {
+            // Compact price label for the dish card (single line)
+            if (p.precioCopa || p.precioBotella) {
+                return `<div class="flex items-baseline justify-center gap-1 text-lc-burg font-display text-base sm:text-lg">
+                    <span>${escapeHtml(p.precioCopa || '—')}</span>
+                    <span class="text-lc-muted/60 text-xs">/</span>
+                    <span>${escapeHtml(p.precioBotella || '—')}</span>
+                </div>`;
+            }
+            if (p.precioMedia || p.precioRacion) {
+                return `<div class="flex items-baseline justify-center gap-1 text-lc-burg font-display text-base sm:text-lg">
+                    <span>${escapeHtml(p.precioMedia || '—')}</span>
+                    <span class="text-lc-muted/60 text-xs">/</span>
+                    <span>${escapeHtml(p.precioRacion || '—')}</span>
+                </div>`;
+            }
+            return `<div class="font-display text-lg sm:text-xl text-lc-burg text-center">${escapeHtml(p.precio || '')}</div>`;
+        }
+
+        function openCategory(catId) {
+            const items = platos.filter(p => p.categoria === catId);
+            $('section-title').innerText = catId;
+            $('view-categories').classList.add('hidden');
+            $('view-items').classList.remove('hidden');
+            $('btn-back').classList.remove('hidden');
+            $('header-brand').classList.add('hidden');
+
+            const sub = $('section-subtitle');
+            if (notes[catId]) {
+                sub.innerHTML = notes[catId];
+                sub.classList.remove('hidden');
+            } else {
+                sub.classList.add('hidden');
+                sub.innerHTML = '';
+            }
+
+            // toggle price headers
+            $('price-header').classList.add('hidden');
+            $('wine-header').classList.add('hidden');
+
+            const list = $('list-items');
+            list.innerHTML = items.map(p => `
+                <li class="h-full">
+                    <button onclick="openDetail(${p.id})"
+                        class="dish-card h-full w-full text-left bg-lc-card border border-lc-dark/15 rounded-2xl overflow-hidden shadow-sm hover:shadow-lg hover:border-lc-accent/60 active:scale-[0.98] transition flex flex-col">
+                        <div class="relative aspect-[4/3] overflow-hidden bg-lc-bg shrink-0">
+                            <img src="${escapeHtml(p.foto || '')}" alt="${escapeHtml(p.nombre)}" loading="lazy"
+                                 class="w-full h-full object-cover transition-transform duration-300 hover:scale-105"
+                                 onerror="this.style.opacity=0.15;this.alt='';this.src='logo.svg';this.classList.remove('object-cover');this.classList.add('object-contain','p-6');">
+                        </div>
+                        <div class="p-3 sm:p-4 flex-1 flex flex-col items-center text-center gap-2 justify-between">
+                            <h3 class="font-body font-semibold text-base sm:text-lg text-lc-dark leading-tight line-clamp-2 min-h-[2.6rem] flex items-center justify-center">${escapeHtml(p.nombre)}</h3>
+                            <div class="w-full min-h-[3rem] flex items-center justify-center">${priceTag(p)}</div>
+                        </div>
+                    </button>
+                </li>
+            `).join('') || '<li class="col-span-2 text-center italic text-lc-muted py-10">Próximamente.</li>';
+
+            history.pushState({ view: 'items', cat: catId }, '');
+            window.scrollTo({top: 0, behavior: 'instant'});
+        }
+
+        function showCategories() {
+            $('view-items').classList.add('hidden');
+            $('view-categories').classList.remove('hidden');
+            $('btn-back').classList.add('hidden');
+            $('header-brand').classList.remove('hidden');
+            window.scrollTo({top: 0, behavior: 'instant'});
+        }
+
+        function openDetail(id) {
+            const p = platos.find(x => x.id === id);
+            if (!p) return;
+            $('detail-cat').innerText = p.categoria;
+            $('detail-name').innerText = p.nombre;
+            const imgWrap = $('detail-img-wrap');
+            const imgEl = $('detail-img');
+            if (p.foto) {
+                imgEl.src = p.foto;
+                imgEl.alt = p.nombre;
+                imgWrap.classList.remove('hidden');
+            } else {
+                imgWrap.classList.add('hidden');
+                imgEl.removeAttribute('src');
+            }
+
+            const priceBlocks = [];
+            if (p.precioCopa || p.precioBotella) {
+                priceBlocks.push(`<div class="text-center"><div class="font-display text-[10px] tracking-[0.45em] uppercase text-lc-muted mb-1">Copa</div><div class="font-display text-3xl text-lc-burg">${escapeHtml(p.precioCopa || '—')}</div></div>`);
+                priceBlocks.push(`<div class="text-center"><div class="font-display text-[10px] tracking-[0.45em] uppercase text-lc-muted mb-1">Botella</div><div class="font-display text-3xl text-lc-burg">${escapeHtml(p.precioBotella || '—')}</div></div>`);
+            } else if (p.precioMedia || p.precioRacion) {
+                priceBlocks.push(`<div class="text-center"><div class="font-display text-[10px] tracking-[0.45em] uppercase text-lc-muted mb-1">Media ración</div><div class="font-display text-3xl text-lc-burg">${escapeHtml(p.precioMedia || '—')}</div></div>`);
+                priceBlocks.push(`<div class="text-center"><div class="font-display text-[10px] tracking-[0.45em] uppercase text-lc-muted mb-1">Ración</div><div class="font-display text-3xl text-lc-burg">${escapeHtml(p.precioRacion || '—')}</div></div>`);
+            } else {
+                priceBlocks.push(`<div class="text-center"><div class="font-display text-[10px] tracking-[0.45em] uppercase text-lc-muted mb-1">${(p.precio && (p.precio.startsWith('+') || p.precio === SIN)) ? 'Suplemento' : 'Precio'}</div><div class="font-display text-4xl text-lc-burg">${escapeHtml(p.precio || '—')}</div></div>`);
+            }
+            $('detail-prices').innerHTML = priceBlocks.join('');
+
+            if (p.ingredientes) {
+                $('detail-ingredients').innerText = p.ingredientes;
+                $('detail-ingredients-block').classList.remove('hidden');
+            } else {
+                $('detail-ingredients-block').classList.add('hidden');
+            }
+
+            if (p.alergenos && p.alergenos.length) {
+                $('detail-alergenos').innerHTML = p.alergenos.map(alergenoChip).join('');
+                $('detail-alergenos-block').classList.remove('hidden');
+            } else {
+                $('detail-alergenos-block').classList.add('hidden');
+            }
+
+            const note = $('detail-note');
+            if (p.note) {
+                note.innerText = p.note;
+                note.classList.remove('hidden');
+            } else {
+                note.classList.add('hidden');
+            }
+
+            const m = $('detail');
+            m.classList.add('open');
+            document.body.style.overflow = 'hidden';
+            history.pushState({ view: 'detail' }, '');
+        }
+
+        function closeDetail() {
+            $('detail').classList.remove('open');
+            document.body.style.overflow = '';
+            if (history.state && history.state.view === 'detail') history.back();
+        }
+
+        function renderLegend() {
+            const ul = $('legend-list');
+            ul.innerHTML = Object.values(ALERGENOS_INFO).map(info => `
+                <li class="flex items-center gap-3">
+                    <span class="text-2xl w-8 text-center shrink-0">${info.icon}</span>
+                    <span class="font-body text-lc-dark text-lg">${info.nombre}</span>
+                </li>
+            `).join('');
+        }
+
+        function openLegend() {
+            renderLegend();
+            $('legend').classList.add('open');
+            document.body.style.overflow = 'hidden';
+            history.pushState({ view: 'legend' }, '');
+        }
+
+        function closeLegend() {
+            $('legend').classList.remove('open');
+            document.body.style.overflow = '';
+            if (history.state && history.state.view === 'legend') history.back();
+        }
+
+        function goBack() {
+            history.back();
+        }
+
+        window.addEventListener('popstate', () => {
+            const detailOpen = $('detail').classList.contains('open');
+            const legendOpen = $('legend').classList.contains('open');
+            if (detailOpen) {
+                $('detail').classList.remove('open');
+                document.body.style.overflow = '';
+                return;
+            }
+            if (legendOpen) {
+                $('legend').classList.remove('open');
+                document.body.style.overflow = '';
+                return;
+            }
+            if (!$('view-items').classList.contains('hidden')) {
+                showCategories();
+            }
+        });
+
+        renderCategories();
+    </script>
+</body>
+</html>
